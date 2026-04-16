@@ -1,0 +1,85 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Contact {
+    char name[50];
+    char phone[15];
+    int age;
+};
+
+int main() {
+    struct Contact c[100] = {
+        {"Asha", "9856789032", 20},
+        {"Muskan", "9876578909", 20},
+        {"Rani", "9876543210", 20}
+    };
+
+    int n = 3, choice, i;
+    char searchName[50];
+
+    while(1) {
+        printf("\n1. Add Contact");
+        printf("\n2. Display Contacts");
+        printf("\n3. Search Contact");
+        printf("\n4. Delete Contact");
+        printf("\n5. Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        if(choice == 1) {
+            printf("Enter Name: ");
+            scanf("%s", c[n].name);
+            printf("Enter Phone Number: ");
+            scanf("%s", c[n].phone);
+            printf("Enter Age: ");
+            scanf("%d", &c[n].age);
+            n++;
+        }
+
+        else if(choice == 2) {
+            for(i = 0; i < n; i++) {
+                printf("\nName: %s", c[i].name);
+                printf("\nPhone: %s", c[i].phone);
+                printf("\nAge: %d\n", c[i].age);
+            }
+        }
+
+        else if(choice == 3) {
+            printf("Enter Name to search: ");
+            scanf("%s", searchName);
+
+            for(i = 0; i < n; i++) {
+                if(strcmp(c[i].name, searchName) == 0) {
+                    printf("\nRecord Found!");
+                    printf("\nName: %s", c[i].name);
+                    printf("\nPhone: %s", c[i].phone);
+                    printf("\nAge: %d\n", c[i].age);
+                }
+            }
+        }
+
+        else if(choice == 4) {
+            printf("Enter Name to delete: ");
+            scanf("%s", searchName);
+
+            for(i = 0; i < n; i++) {
+                if(strcmp(c[i].name, searchName) == 0) {
+                    c[i] = c[n - 1];
+                    n--;
+                    printf("Record deleted successfully!\n");
+                    break;
+                }
+            }
+        }
+
+        else if(choice == 5) {
+            break;
+        }
+
+        else {
+            printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
